@@ -34,8 +34,15 @@ fn view_bills(bills: &Vec<Bill>) {
 
 fn remove_bill(bills: &mut Vec<Bill>) {
     // show existing bills
+    view_bills(&bills);
     // ask user for bill name to remove
+    println!("Enter the name of the bill to remove:");
+    let mut input = String::new();
+    io::stdin().read_line(&mut input).expect("Failed to read input");
+    let name = input.trim().to_string();
     // use retain to remove it
+    bills.retain(|bill| bill.name != name);
+    println!("Bill removed if it existed.");
 }
 
 fn main() {
@@ -46,7 +53,8 @@ fn main() {
         println!("Choose an option below:");
         println!("1. Add bill");
         println!("2. View bills");
-        println!("3. Exit");
+        println!("3. Remove bill");
+        println!("4. Exit");
 
         let mut input = String::new();
         io::stdin().read_line(&mut input).expect("Failed to read input");
@@ -55,7 +63,8 @@ fn main() {
         match input {
             "1" => add_bill(&mut bills),
             "2" => view_bills(&bills),
-            "3" => break,
+            "3" => remove_bill(&mut bills),
+            "4" => break,
             _   => println!("Invalid option, try again"),
         }
     }
